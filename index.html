@@ -67,49 +67,46 @@
   <div class="timer" id="timer">00:00:00</div>
 
   <script>
-    /*
-      ЗДЕСЬ УКАЖИ ДАТУ И ВРЕМЯ ИВЕНТА.
+  // ЗАМЕНИ дату и время в этой строке на свои
+  const eventStart = new Date("2027-01-10T20:30:00+03:00");
 
-      Пример ниже:
-      28 декабря 2026 года, 22:00 по Москве.
+  const timer = document.getElementById("timer");
+  let interval;
 
-      +03:00 означает московское время.
-    */
-    const eventStart = new Date("2027-01-10T20:00:00+3:00");
+  function formatTime(milliseconds) {
+    const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
 
-    const timer = document.getElementById("timer");
-    let interval;
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
 
-    function formatTime(milliseconds) {
-      const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
+    return (
+      String(hours).padStart(2, "0") + ":" +
+      String(minutes).padStart(2, "0") + ":" +
+      String(seconds).padStart(2, "0")
+    );
+  }
 
-      const hours = Math.floor(totalSeconds / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
+  function updateTimer() {
+    const remaining = eventStart.getTime() - Date.now();
 
-      return (
-        String(hours).padStart(2, "0") + ":" +
-        String(minutes).padStart(2, "0") + ":" +
-        String(seconds).padStart(2, "0")
-      );
+    if (Number.isNaN(remaining)) {
+      timer.textContent = "00:00:00";
+      timer.classList.add("done");
+      clearInterval(interval);
+      return;
     }
 
-    function updateTimer() {
-      const remaining = eventStart.getTime() - Date.now();
-
-      if (remaining <= 0) {
-        timer.textContent = "00:00:00";
-        timer.classList.add("done");
-        clearInterval(interval);
-        return;
-      }
-
-      timer.textContent = formatTime(remaining);
+    if (remaining <= 0) {
+      timer.textContent = "00:00:00";
+      timer.classList.add("done");
+      clearInterval(interval);
+      return;
     }
 
-    updateTimer();
-    interval = setInterval(updateTimer, 1000);
-  </script>
+    timer.textContent = formatTime(remaining);
+  }
 
-</body>
-</html>
+  updateTimer();
+  interval = setInterval(updateTimer, 1000);
+</script>
