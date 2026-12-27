@@ -67,46 +67,49 @@
   <div class="timer" id="timer">00:00:00</div>
 
   <script>
-  // ЗАМЕНИ дату и время в этой строке на свои
-  const eventStart = new Date("2027-01-10T20:30:00+03:00");
+    /*
+      ЗДЕСЬ УКАЖИ ДАТУ И ВРЕМЯ ИВЕНТА.
 
-  const timer = document.getElementById("timer");
-  let interval;
+      Пример ниже:
+      28 декабря 2026 года, 22:00 по Москве.
 
-  function formatTime(milliseconds) {
-    const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
+      +03:00 означает московское время.
+    */
+    const eventStart = new Date("2026-01-10T20:00:00+03:00");
 
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
+    const timer = document.getElementById("timer");
+    let interval;
 
-    return (
-      String(hours).padStart(2, "0") + ":" +
-      String(minutes).padStart(2, "0") + ":" +
-      String(seconds).padStart(2, "0")
-    );
-  }
+    function formatTime(milliseconds) {
+      const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
 
-  function updateTimer() {
-    const remaining = eventStart.getTime() - Date.now();
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
 
-    if (Number.isNaN(remaining)) {
-      timer.textContent = "00:00:00";
-      timer.classList.add("done");
-      clearInterval(interval);
-      return;
+      return (
+        String(hours).padStart(2, "0") + ":" +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0")
+      );
     }
 
-    if (remaining <= 0) {
-      timer.textContent = "00:00:00";
-      timer.classList.add("done");
-      clearInterval(interval);
-      return;
+    function updateTimer() {
+      const remaining = eventStart.getTime() - Date.now();
+
+      if (remaining <= 0) {
+        timer.textContent = "00:00:00";
+        timer.classList.add("done");
+        clearInterval(interval);
+        return;
+      }
+
+      timer.textContent = formatTime(remaining);
     }
 
-    timer.textContent = formatTime(remaining);
-  }
+    updateTimer();
+    interval = setInterval(updateTimer, 1000);
+  </script>
 
-  updateTimer();
-  interval = setInterval(updateTimer, 1000);
-</script>
+</body>
+</html>
