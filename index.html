@@ -1,1 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Таймер</title>
 
+  <style>
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #111;
+    }
+
+    body {
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+        url("minecraft-bg.jpg");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .timer {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: 90px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      white-space: nowrap;
+
+      text-shadow:
+        0 0 8px black,
+        0 0 18px black;
+
+      transition: color 0.5s, text-shadow 0.5s;
+    }
+
+    .timer.done {
+      color: red;
+
+      text-shadow:
+        0 0 8px black,
+        0 0 18px red,
+        0 0 35px red;
+    }
+
+    @media (max-width: 600px) {
+      .timer {
+        font-size: 45px;
+        letter-spacing: 2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="timer" id="timer">00:00:00</div>
+
+  <script>
+    /*
+      ЗДЕСЬ УКАЖИ ДАТУ И ВРЕМЯ ИВЕНТА.
+
+      Пример ниже:
+      28 декабря 2026 года, 22:00 по Москве.
+
+      +03:00 означает московское время.
+    */
+    const eventStart = new Date("2026-12-28T22:00:00+03:00");
+
+    const timer = document.getElementById("timer");
+    let interval;
+
+    function formatTime(milliseconds) {
+      const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
+
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      return (
+        String(hours).padStart(2, "0") + ":" +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0")
+      );
+    }
+
+    function updateTimer() {
+      const remaining = eventStart.getTime() - Date.now();
+
+      if (remaining <= 0) {
+        timer.textContent = "00:00:00";
+        timer.classList.add("done");
+        clearInterval(interval);
+        return;
+      }
+
+      timer.textContent = formatTime(remaining);
+    }
+
+    updateTimer();
+    interval = setInterval(updateTimer, 1000);
+  </script>
+
+</body>
+</html>
